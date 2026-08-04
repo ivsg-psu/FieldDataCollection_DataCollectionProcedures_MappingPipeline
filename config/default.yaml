@@ -1,0 +1,70 @@
+paths:
+  # parsed_data_root: "H:/MappingVanData/ParsedBags/Calibration/2026-04-27/OusterOS1_Calibration"
+  # hash_ouster_root: "H:/MappingVanData/ParsedBags/Calibration/2026-04-27/OusterOS1_Calibration/hashOusterO1_Ouster_OS1_Calibration"
+  # hash_velodyne_root: "H:/MappingVanData/ParsedBags/Calibration/2026-04-27/OusterOS1_Calibration/hashVelodyne_Ouster_OS1_Calibration"
+  # # log_dir: "./results/logs"
+  parsed_data_root: "H:/MappingVanData/ParsedBags/OnRoad/Atherton to I99 Exit 31"
+  hash_ouster_root: "H:/MappingVanData/ParsedBags/OnRoad/Atherton to I99 Exit 31/hashOusterO1_Ouster_OS1_Calibration"
+  hash_velodyne_root: "H:/MappingVanData/ParsedBags/OnRoad/Atherton to I99 Exit 31/hashVelodyne_Ouster_OS1_Calibration"
+  log_dir: "./results/logs"
+
+sensors:
+  lidar:
+    model: "OusterOS1"
+    channels: 128
+    frequency: 10
+    resolution: 1024
+  
+  GNSS:
+    model: "SparkFun RTK Express"
+    frequency: 10
+    num_receivers: 3
+  
+  imu:
+    model: "OusterOS1"
+    frequency: 100
+  
+  base_station:
+    model: "SparkFun RTK Express"
+    frequency: 1
+    base_station_id: "PSU_TestTrack"
+    base_station_lla: [40.86368573, -77.83592832, 344.189]
+  
+calibration:
+  gps:
+    translation: [-0.6553, -0.7505, 1.6823]
+    R_mat: 
+      - [0.9995029577918708, -0.018276156362397246, 0.025686951432955896]
+      - [0.018344821358895817, 0.9998287422413353, -0.0024400240613148853]
+      - [-0.025637958081953956, 0.0029100338016597696, 0.999667057979136]
+    
+  ouster_lidar:
+    
+    translation: [1.7959, 0.0156, 2.1893]  # metres [X, Y, Z]
+    rotation_euler_deg: [0.77, 5.35, 0.08]  # Roll, Pitch, Yaw
+    R_mat:
+      - [9.95642740e-01, -1.43127065e-04,  9.32497391e-02]
+      - [1.39018042e-03,  9.99910472e-01, -1.33084425e-02]
+      - [-9.32394859e-02,  1.33800881e-02,  9.95553801e-01]
+    T:
+      - [9.95642740e-01, -1.43127065e-04,  9.32497391e-02, 1.7959]
+      - [1.39018042e-03,  9.99910472e-01, -1.33084425e-02, 0.0156]
+      - [-9.32394859e-02,  1.33800881e-02,  9.95553801e-01, 2.08]
+      - [0.0, 0.0, 0.0, 1.0]
+  
+  velodyne_lidar:
+    
+    translation: [1.7959, 0.0156, 2.1893]  # metres [X, Y, Z]
+    rotation_euler_deg: [0.77, 5.35, 0.08]  # Roll, Pitch, Yaw
+    R_mat:
+      - [0.99572, -0.00140, 0.09234]
+      - [0.00117,  0.99992,  0.01255]
+      - [-0.09236, -0.01244, 0.99565]
+    T:
+      - [-0.816167065839564, -0.0969256044497440, -0.569628605181384, -1.41491527389420]
+      - [0.124780310214124, -0.992134316784255, -0.00996853258546593, -0.0158262630773841]
+      - [-0.564181880976077, -0.0792144220523774, 0.821841761239476, 1.75105896091435]
+      - [0.0, 0.0, 0.0, 1.0]
+      
+      
+
