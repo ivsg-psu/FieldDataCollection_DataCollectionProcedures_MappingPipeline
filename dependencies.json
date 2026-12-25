@@ -2,7 +2,7 @@
   {
     "Name": "BreakDataIntoLaps",
     "URL": "https://github.com/ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps",
-    "Subfolders": ["Functions", "Data"],
+    "Subfolders": ["Functions"],
     "Prefix": "Laps"
   },
   {
